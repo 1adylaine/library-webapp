@@ -1,5 +1,5 @@
 #Library Catalog Web App Version
 
-rebuild from c++ to web app to experiment with flask and sqlite
+rebuilt from c++ to a web app to experiment with flask and sqlite
 
 in progress

@@ -3,8 +3,18 @@
 <html lang"en">
     <head>
         <title>Library Catalog</title>
+        <link href="/static/styles.css" rel="stylesheet">
     </head>
     <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="/">Catalog</a></li>
+                    <li><a href="/checkout">Checkout</a></li>
+                    <li><a href="">Return</a></li>
+                </ul>
+            </nav>
+        </header>
         {% block body %} {% endblock %}
     </body>
 </html>

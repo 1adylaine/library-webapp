@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <form action="/checkout" method="post">
+        <input autocomplete="off" autofocus name="user_id" placeholder="User ID" type="text">
+        <input autocomplete="off" autofocus name="book_id" placeholder="Book ISBN" type="text">
+        <button type="submit">Checkout</button>
+    </form>
+
+    <p>{{ message }}</p>
+    
+{% endblock %}

@@ -26,3 +26,14 @@ INSERT INTO books (id, title, author, is_available) VALUES
 (1018, 'Wool', 'Hugh Howey', TRUE),
 (1019, 'Leviathan', 'Scott Westerfeld', TRUE),
 (1020, 'Robot', 'Adam Wisniewski Snerg', TRUE);
+
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    book_id INT NOT NULL,
+    FOREIGN KEY (book_id) REFERENCES books(id)
+);
+
+--every changes:
+--rm library.db
+--python -c "import sqlite3; sqlite3.connect('library.db').
+--executescript(open('schema.sql').read())"

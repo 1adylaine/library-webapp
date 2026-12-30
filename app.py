@@ -36,17 +36,25 @@ def checkout():
         if book is None:
             message = "book not found."
         elif not book["is_available"]:
-            message = "book is not available."
-            #queque later
-            offer = True
-
-            answer = request.form.get("choice")
-            if answer == "yes":
-                db.execute("INSERT INTO waitlist (user_id, book_id) VALUES (?, ?)", (user, isbn))
-                db.commit()
-                message = "added to waitlist."
-            elif answer == "no":
-                pass
+            user_record = db.execute("SELECT * FROM borrow_records WHERE user_id = ? AND book_id = ?", (user, isbn)).fetchone()
+            if user_record is not None:
+                message = "You already borrowed this book."
+                offer = False
+            else: 
+                is_waitlist = db.execute("SELECT * FROM waitlist WHERE user_id = ? AND book_id = ?", (user, isbn)).fetchone()
+                if is_waitlist is not None:
+                    message = "Already in the waiting list."
+                    offer = False
+                else:
+                    offer = True
+                    answer = request.form.get("choice")
+                    if answer == "yes":
+                        db.execute("INSERT INTO waitlist (user_id, book_id) VALUES (?, ?)", (user, isbn))
+                        db.commit()
+                        message = "added to waitlist."
+                    elif answer == "no":
+                        message = ""
+                        offer = False
 
 
         else:

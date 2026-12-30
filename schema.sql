@@ -28,12 +28,24 @@ INSERT INTO books (id, title, author, is_available) VALUES
 (1020, 'Robot', 'Adam Wisniewski Snerg', TRUE);
 
 CREATE TABLE users (
-    id INT PRIMARY KEY,
+    id INT PRIMARY KEY
+);
+
+CREATE TABLE borrow_records (
+    user_id INT NOT NULL,
     book_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (book_id) REFERENCES books(id)
 );
 
+CREATE TABLE waitlist (
+    id INTEGER PRIMARY KEY,
+    user_id INT NOT NULL,
+    book_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (book_id) REFERENCES books(id)
+);
 --every changes:
 --rm library.db
---python -c "import sqlite3; sqlite3.connect('library.db').
---executescript(open('schema.sql').read())"
+--python -c "import sqlite3; sqlite3.connect('library.db').executescript(open('schema.sql').read())"
+

@@ -8,5 +8,14 @@
     </form>
 
     <p>{{ message }}</p>
-    
+    {% if offer %}
+        <p>Join waitlist?</p>
+        <form action="/checkout" method="post">
+            <input type="hidden" name="user_id" value="{{ user_id }}">
+            <input type="hidden" name="book_id" value="{{ book_id }}">
+            <button type="submit" name="choice" value="yes">Yes</button>
+            <button type="submit" name="choice" value="no">No</button>
+        </form>
+    {% endif %}
+
 {% endblock %}

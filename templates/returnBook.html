@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <form action="/returnBook" method="post">
+        <input autocomplete="off" name="user_id" placeholder="Enter user id" type="text">
+        <button type="submit">submit</button>
+    </form>
+    <p></p>
+    {% if proceedReturn %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ISBN</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in borrowedList %}
+                    <tr>
+                        <td>{{ book["id"] }}</td>
+                        <td>{{ book["title"] }}</td>
+                        <td>{{ book["author"] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p></p>
+        <form action="/returnBook" method="post">
+            <input type="hidden" name="user_id" value="{{ user_id }}">
+            <input autocomplete="off" autofocus name="book_id" placeholder="Enter book id" type="text">
+            <button type="submit">return</button>
+        </form>
+    {% endif %}
+
+    <p>{{ message }}</p>
+
+{% endblock %}

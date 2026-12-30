@@ -35,6 +35,8 @@ def checkout():
         book = db.execute("SELECT * FROM books WHERE id = ?", (isbn,)).fetchone()
         if book is None:
             message = "book not found."
+
+        #fix later sooo messy bro
         elif not book["is_available"]:
             user_record = db.execute("SELECT * FROM borrow_records WHERE user_id = ? AND book_id = ?", (user, isbn)).fetchone()
             if user_record is not None:
@@ -58,7 +60,7 @@ def checkout():
 
 
         else:
-            message = "book found."
+            message = "checkout succesful."
 
             #give upto 3 slot for each user
             count = db.execute("SELECT COUNT(*) FROM borrow_records WHERE user_id = ?", (user,)).fetchone()[0]
@@ -72,3 +74,42 @@ def checkout():
         db.close()
     
     return render_template("checkout.html", message=message, offer=offer, user_id=user, book_id=isbn)
+
+@app.route("/returnBook", methods=["GET", "POST"])
+def returnBook():
+    message = ""
+    user = ""
+    proceedReturn = False
+    borrowedList = []
+
+    if request.method == "POST":
+        user = request.form.get("user_id")
+        book_id = request.form.get("book_id") 
+        db = get_db()
+
+        checkUser = db.execute("SELECT * FROM users WHERE id = ?", (user,)).fetchone()
+
+        if checkUser is None:
+            message = "User not found."
+        else:
+            if book_id:
+                record = db.execute("SELECT * FROM borrow_records WHERE user_id = ? AND book_id = ?", (user, book_id)).fetchone()
+                if record is None:
+                    message = "Book not borrowed."
+                else:
+                    db.execute("DELETE FROM borrow_records WHERE user_id = ? AND book_id = ?", (user, book_id))
+                    db.execute("UPDATE books SET is_available = TRUE WHERE id = ?", (book_id,))
+                    db.commit()
+                    message = "Book returned."
+
+            borrowedList = db.execute("SELECT * FROM books WHERE id IN (SELECT book_id FROM borrow_records WHERE user_id = ?)", (user,)).fetchall()
+
+            if borrowedList:
+                proceedReturn = True
+            elif not message:
+                message = "No borrowed books found."
+
+        db.close()
+
+    return render_template("returnBook.html", message=message, proceedReturn=proceedReturn, borrowedList=borrowedList, user_id=user)
+
